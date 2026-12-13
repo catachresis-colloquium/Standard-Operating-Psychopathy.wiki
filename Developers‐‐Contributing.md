@@ -1,0 +1,73 @@
+<!-- berrywiki
+id: 019c0000-0000-7000-8000-000000000010
+parent: 019c0000-0000-7000-8000-000000000007
+position: 90
+kind: page
+tags:
+  - developers
+  - contributing
+archived: false
+-->
+# Contributing
+
+Read the repository `CONTRIBUTING.md`, `AGENTS.md` and any closer instruction
+files before changing code. Keep changes small, name the surface they affect,
+and state the evidence that proves the result.
+
+## Change discipline
+
+- Do not merge Ward 4 and Sektor 4 claims.
+- Do not describe previews, proposals or historical routes as shipped.
+- Treat renderer, save, recording, log and network changes as release
+  channels.
+- Update the wiki in the same change when user-visible behaviour or commands
+  change.
+- Run the narrowest relevant check first, then the broader gate named in
+  [Building and testing](Developers--Building-and-Testing).
+
+## Wiki changes
+
+Edit `wiki/` in the repository and run:
+
+```sh
+berrywiki check wiki
+```
+
+Do not publish directly to the GitHub Wiki without maintainer approval; the
+repository copy is the reviewable source and the GitHub Wiki is its mirror.
+
+The proposed `.github/workflows/wiki.yml` is:
+
+```yaml
+name: Wiki
+
+on:
+  pull_request:
+    paths:
+      - 'wiki/**'
+      - '.github/workflows/wiki.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'wiki/**'
+      - '.github/workflows/wiki.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wiki-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  berrywiki:
+    name: BerryWiki check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: metadatastician/berrywiki@0a8cb34d6211414dd0189bdc31c11f8b097a9005
+        with:
+          path: wiki
+          strict: 'true'
+```
