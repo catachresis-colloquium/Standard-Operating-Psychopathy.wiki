@@ -1,33 +1,49 @@
 <!-- berrywiki
-id: sop-wiki-home
-kind: wiki
-tags: [sop, home, users, developers, maintainers, theorists]
+id: 019c0000-0000-7000-8000-000000000001
+parent: null
+position: 0
+kind: page
+tags:
+  - sop
+  - home
+archived: false
 -->
+# Standard Operating Psychopathy Wiki
 
-# Standard Operating Psychopathy
+Standard Operating Psychopathy (SOP) is a set of rehearsals and simulations
+about ward life, observation, release and the records that decide what each
+seat may see.
 
-Standard Operating Psychopathy (SOP) is a browser-based narrative simulation and game-engine experiment. The current version is **The First Week at St Gabriel's** (Ward 4), while earlier **Sektor 4** material remains in the repository as a historical strand and alternate simulation surface.
+The current centre of the project is **The First Week at St Gabriel's**,
+Ward 4. **Sektor 4** is a separate German-language bunker-management
+prototype. They share a repository and some tooling habits, but they are not
+one continuous game.
 
-This wiki is written for four audiences: Users, Developers, Maintainers, and Theorists. The audience structure follows the [RSR / Standard pattern](https://github.com/hyperpolymath/rsr-template-repo) as adapted for SOP.
+## Audiences
 
-## About
+- [Users](Users) — choose a safe rehearsal and understand its boundary.
+- [Developers](Developers) — find the real implementation surfaces and
+  verification commands.
+- [Maintainers](Maintainers) — protect the repository, releases, secrets and
+  operational claims.
+- [Theorists](Theorists) — examine release, observation, privacy and
+  verification as design questions.
+- [Glossary](Glossary) — project terms used consistently across the wiki.
 
-SOP is now centred on **The First Week at St Gabriel's**: Ward 4, a psychiatric-ward narrative simulation, with Sektor 4 retained as a historical strand and alternate simulation surface. The codebase combines HTML/CSS/JavaScript, Idris2, Haskell, ReScript, Deno tests, AffineScript, Nickel, Just recipes, and Guix packaging metadata.
+## What is actually playable
 
-## Where to start
+The browser surface contains the Ward 4 / St Gabriel's rehearsals, including
+the Day 1 **No tea left** terminal route and several bounded observation
+rehearsals. The native **First household shift** route in `crates/sop-parish/`
+uses a local OTP application and a personal-page release model. The live
+kitchen and X11 cutaway are opt-in, local rehearsals rather than a public
+multiplayer service.
 
-- [[Users]] — what the simulation is, how to play it, and how the interface works.
-- [[Developers]] — architecture, build and test commands, contributing, and repository structure.
-- [[Maintainers]] — release hygiene, security, CI, branch protection, and repository operations.
-- [[Theorists]] — observation, privacy, verification, ethics, and the intellectual frame.
+No current route should be described as a hosted service, a public network
+game, or a completed seven-day campaign.
 
-## Project links
+## Source of truth
 
-- Repository: https://github.com/catachresis-colloquium/Standard-Operating-Psychopathy
-- Live page: https://catachresis-colloquium.github.io/Standard-Operating-Psychopathy/
-- Issues: https://github.com/catachresis-colloquium/Standard-Operating-Psychopathy/issues
-- Security policy: https://github.com/catachresis-colloquium/Standard-Operating-Psychopathy/security/policy
-
-## Navigation
-
-Use [[Glossary]] for project terms. Use the sidebar for the full audience tree.
+The repository, not this wiki, is authoritative for commands and current
+implementation. Wiki pages explain and route; they must not turn a proposed
+or historical feature into a shipped claim.
